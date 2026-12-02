@@ -1,0 +1,19 @@
+name: Full benchmark (manual)
+# Run from the Actions tab: choose episodes; results are uploaded as a downloadable artifact.
+on:
+  workflow_dispatch:
+    inputs:
+      episodes: { description: "episodes per method/condition", default: "300" }
+jobs:
+  full:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11", cache: pip }
+      - run: pip install -r requirements.txt
+      - run: python confpark.py --episodes ${{ github.event.inputs.episodes }} --cal 200 --train 300 --ml --suite --workers 2 --out results
+      - run: python demo.py
+      - uses: actions/upload-artifact@v4
+        with: { name: full-results, path: results/ }

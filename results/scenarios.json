@@ -1,0 +1,446 @@
+{
+  "baseline": {
+    "none": {
+      "collision_rate": 0.26,
+      "success_rate": 0.74,
+      "mean_time": 19.299999999999994,
+      "hazard_frac": 0.0,
+      "signal_compliance": 1.0,
+      "signal_lead_s": 2.0799999999999996,
+      "coverage": null
+    },
+    "aeb": {
+      "collision_rate": 0.22,
+      "success_rate": 0.78,
+      "mean_time": 20.44615384615384,
+      "hazard_frac": 0.04280536152260964,
+      "signal_compliance": 1.0,
+      "signal_lead_s": 2.0799999999999996,
+      "coverage": null
+    },
+    "fixed": {
+      "collision_rate": 0.02,
+      "success_rate": 0.98,
+      "mean_time": 28.216326530612246,
+      "hazard_frac": 0.18124533866838732,
+      "signal_compliance": 0.9988682170542635,
+      "signal_lead_s": 2.2929999999999997,
+      "coverage": null
+    },
+    "cp": {
+      "collision_rate": 0.02,
+      "success_rate": 0.98,
+      "mean_time": 27.324489795918367,
+      "hazard_frac": 0.16661282929216215,
+      "signal_compliance": 0.999027198582869,
+      "signal_lead_s": 2.2426666666666666,
+      "coverage": 0.9636197154789289
+    },
+    "aci": {
+      "collision_rate": 0.06,
+      "success_rate": 0.94,
+      "mean_time": 26.75531914893617,
+      "hazard_frac": 0.1710761296753599,
+      "signal_compliance": 0.9984735996742375,
+      "signal_lead_s": 2.359,
+      "coverage": 0.9299079822128297
+    },
+    "aci_occ": {
+      "collision_rate": 0.0,
+      "success_rate": 1.0,
+      "mean_time": 45.172000000000004,
+      "hazard_frac": 0.863965894423432,
+      "signal_compliance": 0.9892330926039403,
+      "signal_lead_s": 5.098166666666667,
+      "coverage": 0.9299321217429385
+    },
+    "ml_aci": {
+      "collision_rate": 0.04,
+      "success_rate": 0.96,
+      "mean_time": 27.410416666666674,
+      "hazard_frac": 0.17860915413720113,
+      "signal_compliance": 0.9976878306878306,
+      "signal_lead_s": 2.2536,
+      "coverage": 0.9201188127791761
+    },
+    "ml_aci_occ": {
+      "collision_rate": 0.0,
+      "success_rate": 1.0,
+      "mean_time": 45.28000000000001,
+      "hazard_frac": 0.8642629367652261,
+      "signal_compliance": 0.9886855442498432,
+      "signal_lead_s": 5.077800000000001,
+      "coverage": 0.9066826476199794
+    }
+  },
+  "rainy_night": {
+    "none": {
+      "collision_rate": 0.26,
+      "success_rate": 0.74,
+      "mean_time": 19.299999999999994,
+      "hazard_frac": 0.0,
+      "signal_compliance": 1.0,
+      "signal_lead_s": 2.0999999999999996,
+      "coverage": null
+    },
+    "aeb": {
+      "collision_rate": 0.24,
+      "success_rate": 0.76,
+      "mean_time": 19.389473684210518,
+      "hazard_frac": 0.011209241406784767,
+      "signal_compliance": 1.0,
+      "signal_lead_s": 2.1049999999999995,
+      "coverage": null
+    },
+    "fixed": {
+      "collision_rate": 0.02,
+      "success_rate": 0.98,
+      "mean_time": 26.246938775510205,
+      "hazard_frac": 0.13487508296178174,
+      "signal_compliance": 0.996663289429247,
+      "signal_lead_s": 2.2146666666666666,
+      "coverage": null
+    },
+    "cp": {
+      "collision_rate": 0.04,
+      "success_rate": 0.96,
+      "mean_time": 25.866666666666664,
+      "hazard_frac": 0.13839325498707777,
+      "signal_compliance": 0.9958189445244316,
+      "signal_lead_s": 2.1986666666666665,
+      "coverage": 0.9029711691567571
+    },
+    "aci": {
+      "collision_rate": 0.04,
+      "success_rate": 0.96,
+      "mean_time": 27.385416666666668,
+      "hazard_frac": 0.16828906169651425,
+      "signal_compliance": 0.9930415574690885,
+      "signal_lead_s": 2.3372666666666664,
+      "coverage": 0.9207483312964182
+    },
+    "aci_occ": {
+      "collision_rate": 0.0,
+      "success_rate": 1.0,
+      "mean_time": 47.492,
+      "hazard_frac": 0.8702486392255164,
+      "signal_compliance": 0.9883787853219071,
+      "signal_lead_s": 5.250949206349207,
+      "coverage": 0.9254847462113692
+    },
+    "ml_aci": {
+      "collision_rate": 0.02,
+      "success_rate": 0.98,
+      "mean_time": 27.93877551020408,
+      "hazard_frac": 0.16840418690307346,
+      "signal_compliance": 0.9927768995710171,
+      "signal_lead_s": 2.473142857142857,
+      "coverage": 0.9194370602032839
+    },
+    "ml_aci_occ": {
+      "collision_rate": 0.0,
+      "success_rate": 1.0,
+      "mean_time": 48.552,
+      "hazard_frac": 0.8726323166981507,
+      "signal_compliance": 0.9879874578046011,
+      "signal_lead_s": 5.158357142857143,
+      "coverage": 0.9214889056984367
+    }
+  },
+  "rush_hour": {
+    "none": {
+      "collision_rate": 0.68,
+      "success_rate": 0.32,
+      "mean_time": 19.3,
+      "hazard_frac": 0.0,
+      "signal_compliance": 1.0,
+      "signal_lead_s": 2.0166666666666666,
+      "coverage": null
+    },
+    "aeb": {
+      "collision_rate": 0.64,
+      "success_rate": 0.36,
+      "mean_time": 22.222222222222225,
+      "hazard_frac": 0.07642193760873717,
+      "signal_compliance": 0.9993351063829787,
+      "signal_lead_s": 2.0729166666666665,
+      "coverage": null
+    },
+    "fixed": {
+      "collision_rate": 0.06,
+      "success_rate": 0.94,
+      "mean_time": 37.38936170212766,
+      "hazard_frac": 0.3598407819309144,
+      "signal_compliance": 0.9960888502526685,
+      "signal_lead_s": 2.3503401360544216,
+      "coverage": null
+    },
+    "cp": {
+      "collision_rate": 0.14,
+      "success_rate": 0.86,
+      "mean_time": 36.995348837209306,
+      "hazard_frac": 0.3240876656921133,
+      "signal_compliance": 0.996760091624799,
+      "signal_lead_s": 2.3392857142857144,
+      "coverage": 0.953234102825336
+    },
+    "aci": {
+      "collision_rate": 0.3,
+      "success_rate": 0.7,
+      "mean_time": 35.151428571428575,
+      "hazard_frac": 0.2984742291653968,
+      "signal_compliance": 0.9970539131287408,
+      "signal_lead_s": 2.382638888888889,
+      "coverage": 0.9247782872384958
+    },
+    "aci_occ": {
+      "collision_rate": 0.02,
+      "success_rate": 0.98,
+      "mean_time": 51.41428571428571,
+      "hazard_frac": 0.8774165252753815,
+      "signal_compliance": 0.9882308489578385,
+      "signal_lead_s": 5.361995238095237,
+      "coverage": 0.9234815807880625
+    },
+    "ml_aci": {
+      "collision_rate": 0.16,
+      "success_rate": 0.84,
+      "mean_time": 36.83571428571429,
+      "hazard_frac": 0.318693563534259,
+      "signal_compliance": 0.9965781727497668,
+      "signal_lead_s": 2.25125,
+      "coverage": 0.9204906305614684
+    },
+    "ml_aci_occ": {
+      "collision_rate": 0.02,
+      "success_rate": 0.98,
+      "mean_time": 51.71428571428572,
+      "hazard_frac": 0.8789348807236784,
+      "signal_compliance": 0.989647052510348,
+      "signal_lead_s": 5.356533333333333,
+      "coverage": 0.9116144987342143
+    }
+  },
+  "tight_slot": {
+    "none": {
+      "collision_rate": 0.22,
+      "success_rate": 0.78,
+      "mean_time": 18.9,
+      "hazard_frac": 0.0,
+      "signal_compliance": 1.0,
+      "signal_lead_s": 1.8820000000000006,
+      "coverage": null
+    },
+    "aeb": {
+      "collision_rate": 0.22,
+      "success_rate": 0.78,
+      "mean_time": 18.95128205128205,
+      "hazard_frac": 0.009082564831342498,
+      "signal_compliance": 0.9993406593406593,
+      "signal_lead_s": 1.8893333333333338,
+      "coverage": null
+    },
+    "fixed": {
+      "collision_rate": 0.02,
+      "success_rate": 0.98,
+      "mean_time": 25.420408163265314,
+      "hazard_frac": 0.13365449413506394,
+      "signal_compliance": 0.9965225768618581,
+      "signal_lead_s": 2.0256666666666674,
+      "coverage": null
+    },
+    "cp": {
+      "collision_rate": 0.02,
+      "success_rate": 0.98,
+      "mean_time": 24.900000000000006,
+      "hazard_frac": 0.12736789393131154,
+      "signal_compliance": 0.9997894736842105,
+      "signal_lead_s": 2.0770000000000004,
+      "coverage": 0.9570816629139437
+    },
+    "aci": {
+      "collision_rate": 0.06,
+      "success_rate": 0.94,
+      "mean_time": 24.925531914893632,
+      "hazard_frac": 0.14092469020770423,
+      "signal_compliance": 0.9989387192081247,
+      "signal_lead_s": 2.1423333333333336,
+      "coverage": 0.9314907530397466
+    },
+    "aci_occ": {
+      "collision_rate": 0.0,
+      "success_rate": 1.0,
+      "mean_time": 47.85000000000001,
+      "hazard_frac": 0.8997156711542997,
+      "signal_compliance": 1.0,
+      "signal_lead_s": 7.029799999999999,
+      "coverage": 0.9290928943030251
+    },
+    "ml_aci": {
+      "collision_rate": 0.12,
+      "success_rate": 0.88,
+      "mean_time": 23.55454545454546,
+      "hazard_frac": 0.12685686423523243,
+      "signal_compliance": 0.9989624917745119,
+      "signal_lead_s": 2.052333333333334,
+      "coverage": 0.9197628906914743
+    },
+    "ml_aci_occ": {
+      "collision_rate": 0.0,
+      "success_rate": 1.0,
+      "mean_time": 48.054,
+      "hazard_frac": 0.9002090399278261,
+      "signal_compliance": 1.0,
+      "signal_lead_s": 7.043466666666667,
+      "coverage": 0.9139130979998746
+    }
+  },
+  "far_slot": {
+    "none": {
+      "collision_rate": 0.22,
+      "success_rate": 0.78,
+      "mean_time": 21.5,
+      "hazard_frac": 0.0,
+      "signal_compliance": 1.0,
+      "signal_lead_s": 4.300000000000001,
+      "coverage": null
+    },
+    "aeb": {
+      "collision_rate": 0.2,
+      "success_rate": 0.8,
+      "mean_time": 22.119999999999997,
+      "hazard_frac": 0.03419394329415687,
+      "signal_compliance": 1.0,
+      "signal_lead_s": 4.300000000000001,
+      "coverage": null
+    },
+    "fixed": {
+      "collision_rate": 0.02,
+      "success_rate": 0.98,
+      "mean_time": 29.04489795918367,
+      "hazard_frac": 0.1460455783606613,
+      "signal_compliance": 0.9977579568460546,
+      "signal_lead_s": 4.262925170068027,
+      "coverage": null
+    },
+    "cp": {
+      "collision_rate": 0.02,
+      "success_rate": 0.98,
+      "mean_time": 29.063265306122446,
+      "hazard_frac": 0.14702182278703485,
+      "signal_compliance": 0.9982942722401947,
+      "signal_lead_s": 4.381333333333334,
+      "coverage": 0.963951453883967
+    },
+    "aci": {
+      "collision_rate": 0.02,
+      "success_rate": 0.98,
+      "mean_time": 28.267346938775514,
+      "hazard_frac": 0.12960519995569875,
+      "signal_compliance": 0.9984822347307829,
+      "signal_lead_s": 4.346,
+      "coverage": 0.9284083355010261
+    },
+    "aci_occ": {
+      "collision_rate": 0.0,
+      "success_rate": 1.0,
+      "mean_time": 50.922,
+      "hazard_frac": 0.7842093618679199,
+      "signal_compliance": 0.9863065168413088,
+      "signal_lead_s": 5.0777,
+      "coverage": 0.9299548951976652
+    },
+    "ml_aci": {
+      "collision_rate": 0.0,
+      "success_rate": 1.0,
+      "mean_time": 28.194000000000003,
+      "hazard_frac": 0.13470068419895928,
+      "signal_compliance": 0.9983820506504065,
+      "signal_lead_s": 4.306000000000001,
+      "coverage": 0.9201680672268908
+    },
+    "ml_aci_occ": {
+      "collision_rate": 0.0,
+      "success_rate": 1.0,
+      "mean_time": 51.602000000000004,
+      "hazard_frac": 0.7868483174616863,
+      "signal_compliance": 0.9871693024764973,
+      "signal_lead_s": 5.102633333333333,
+      "coverage": 0.9168771423416923
+    }
+  },
+  "near_slot": {
+    "none": {
+      "collision_rate": 0.44,
+      "success_rate": 0.56,
+      "mean_time": 15.100000000000005,
+      "hazard_frac": 0.0,
+      "signal_compliance": 1.0,
+      "signal_lead_s": 2.5,
+      "coverage": null
+    },
+    "aeb": {
+      "collision_rate": 0.38,
+      "success_rate": 0.62,
+      "mean_time": 17.396774193548392,
+      "hazard_frac": 0.07815283022531767,
+      "signal_compliance": 1.0,
+      "signal_lead_s": 2.5,
+      "coverage": null
+    },
+    "fixed": {
+      "collision_rate": 0.0,
+      "success_rate": 1.0,
+      "mean_time": 25.919999999999995,
+      "hazard_frac": 0.24118246232297266,
+      "signal_compliance": 1.0,
+      "signal_lead_s": 2.98,
+      "coverage": null
+    },
+    "cp": {
+      "collision_rate": 0.02,
+      "success_rate": 0.98,
+      "mean_time": 25.54285714285714,
+      "hazard_frac": 0.23429648018328778,
+      "signal_compliance": 0.9999130434782608,
+      "signal_lead_s": 2.853,
+      "coverage": 0.9664921465968587
+    },
+    "aci": {
+      "collision_rate": 0.02,
+      "success_rate": 0.98,
+      "mean_time": 25.855102040816323,
+      "hazard_frac": 0.24904769237148472,
+      "signal_compliance": 0.9997413793103448,
+      "signal_lead_s": 2.9259999999999997,
+      "coverage": 0.9303454610208252
+    },
+    "aci_occ": {
+      "collision_rate": 0.0,
+      "success_rate": 1.0,
+      "mean_time": 35.428,
+      "hazard_frac": 0.8337502835211468,
+      "signal_compliance": 1.0,
+      "signal_lead_s": 7.722,
+      "coverage": 0.9277086577272521
+    },
+    "ml_aci": {
+      "collision_rate": 0.02,
+      "success_rate": 0.98,
+      "mean_time": 25.342857142857145,
+      "hazard_frac": 0.25097156927643366,
+      "signal_compliance": 1.0,
+      "signal_lead_s": 2.95,
+      "coverage": 0.9238774555659495
+    },
+    "ml_aci_occ": {
+      "collision_rate": 0.0,
+      "success_rate": 1.0,
+      "mean_time": 36.054,
+      "hazard_frac": 0.8363281960641465,
+      "signal_compliance": 1.0,
+      "signal_lead_s": 7.741999999999999,
+      "coverage": 0.9115027450064245
+    }
+  }
+}

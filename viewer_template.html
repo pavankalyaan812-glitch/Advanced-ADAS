@@ -1,0 +1,184 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ConfPark 3D: Automated Parking with Conformal ADAS</title>
+<style>
+:root{--bg:#f4f6fa;--pn:#fff;--tx:#18202e;--mu:#5b667a;--ac:#0b5fa5;--bd:#d6dbe5;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1018;--pn:#141c2a;--tx:#e6ebf4;--mu:#93a0b8;--ac:#5aa9ff;--bd:#26324a}}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{padding:14px 18px 4px}h1{font-size:19px;margin:0 0 2px}header p{margin:0;color:var(--mu);font-size:12.5px}
+#stage{position:relative;margin:8px 14px;border:1px solid var(--bd);border-radius:10px;overflow:hidden;height:min(60vh,560px);background:#0e1624}
+canvas#gl{width:100%;height:100%;display:block;cursor:grab;touch-action:none}
+.tag{position:absolute;padding:6px 10px;font-size:12px;color:#e8eefc;background:rgba(10,16,28,.74);border-radius:8px;pointer-events:none;line-height:1.35;min-width:150px}
+.tag b{font-size:13px}.st{font-weight:700}.g{height:5px;border-radius:3px;background:#2a3550;margin-top:4px;overflow:hidden}.g i{display:block;height:100%;background:#5aa9ff}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 14px}
+button,select{background:var(--pn);color:var(--tx);border:1px solid var(--bd);border-radius:8px;padding:6px 10px;font:inherit;cursor:pointer}
+button.on{border-color:var(--ac);color:var(--ac)}input[type=range]{flex:1;min-width:140px;accent-color:var(--ac)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:8px 14px 18px}@media(max-width:760px){.grid{grid-template-columns:1fr}}
+.card{background:var(--pn);border:1px solid var(--bd);border-radius:10px;padding:12px}.card h2{font-size:13px;margin:0 0 8px}
+table{border-collapse:collapse;width:100%;font-size:12.5px}th,td{text-align:left;padding:4px 6px;border-bottom:1px solid var(--bd)}
+.wrap{overflow-x:auto}canvas#ch{width:100%;height:160px;display:block}
+.lg{display:flex;flex-wrap:wrap;gap:10px;color:var(--mu);font-size:12px;margin-top:8px}.lg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px}
+
+.hero{padding:18px 18px 8px;background:linear-gradient(120deg,#0b1d3a,#12315f 60%,#0b5fa5);color:#fff}
+.hero h1{font-size:clamp(18px,3.2vw,28px);margin:0 0 4px}.hero p{margin:0;color:#c9d9f5;font-size:13px}
+.who{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-size:12.5px;color:#dbe7ff}.who span{border-bottom:1px dashed #7fa6e0;padding:0 2px;min-width:60px;outline:none}
+#cap{margin:8px 14px 0;padding:10px 14px;border-radius:10px;background:var(--pn);border:1px solid var(--ac);font-size:15px;min-height:46px;display:none}
+.chips{display:flex;flex-wrap:wrap;gap:6px 14px;margin:6px 14px;font-size:12.5px;color:var(--mu)}.chips label{cursor:pointer;user-select:none}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:8px 14px}@media(max-width:760px){.kpis{grid-template-columns:1fr 1fr}}
+.kpi{background:var(--pn);border:1px solid var(--bd);border-radius:10px;padding:10px 12px}.kpi b{font-size:22px;display:block}.kpi small{color:var(--mu)}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12px}.flow div{background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:6px 9px}.flow div.hl{border-color:var(--ac);color:var(--ac);font-weight:600}
+canvas#pa{width:100%;height:210px;display:block}
+body.full #stage{height:calc(100vh - 150px)}body.full .hero p,body.full .grid,body.full .kpis{display:none}
+</style></head><body>
+<div class="hero"><h1>ConfPark: Adaptive Conformal Risk Envelopes and Occlusion-Aware Shielding for Automated Parking</h1>
+<p>Advanced ADAS + automated parking, simulated in 3D. Press <b>Present</b> for the guided tour, or explore freely.</p>
+<div class="who">Presented by <span contenteditable id="w1">Team member names</span> Guide <span contenteditable id="w2">Guide name</span> <span contenteditable id="w3">College / Department</span></div></div>
+<div id="stage"><canvas id="gl"></canvas><div class="tag" id="t0"></div><div class="tag" id="t1"></div></div>
+<div class="bar"><label>Scenario <select id="sc"></select></label><label>Left <select id="m0"></select></label><label>Right <select id="m1"></select></label>
+<select id="sp"><option value="0.5">0.5x</option><option value="1" selected>1x</option><option value="2">2x</option></select></div>
+<div style="font-size:12px;color:var(--mu);margin:4px 2px 8px">Replays are real simulated episodes with identical pedestrians for both cars. Seeds are chosen so that No ADAS collides and the shield succeeds, so they illustrate the failure mode and are not typical; see the tables for measured rates.</div>
+<div id="cap"></div><div class="bar"><button id="tour">&#9654; Present</button><button id="pv">&#9664;</button><button id="nx">&#9654;|</button><button id="fs">Fullscreen</button><button id="pl">Pause</button><input id="sl" type="range" min="0" max="1000" value="0">
+<button data-cam="orbit" class="on">Orbit</button><button data-cam="top">Top</button><button data-cam="chase">Chase</button><button data-cam="driver">Driver</button></div>
+<div class="chips"><b>Layers:</b><label><input type="checkbox" data-ly="disc" checked> risk discs</label><label><input type="checkbox" data-ly="ray" checked> perception rays</label><label><input type="checkbox" data-ly="cor" checked> occlusion corridors</label><label><input type="checkbox" data-ly="path" checked> planned path</label><label><input type="checkbox" data-ly="ring" checked> sensor range</label><label><input type="checkbox" data-ly="trail" checked> trail</label><span>Keys: &larr;&rarr; steps, Space pause, P present, F fullscreen, 1-4 cameras</span></div><div class="kpis" id="kp"></div>
+<div class="grid"><div class="card"><h2>Ego speed vs time (left grey, right blue, right speed cap dashed)</h2><canvas id="ch"></canvas>
+<div class="lg"><span><i style="background:#e6ab02"></i>braking / shield event</span><span><i style="background:#e53e3e"></i>collision</span><span><i style="background:#2ecc71"></i>parked</span></div></div>
+<div class="card"><h2>Run statistics</h2><div class="wrap"><table id="st"></table></div>
+<h2 style="margin-top:12px">Benchmark (erratic pedestrians, 100 paired episodes)</h2><div class="wrap"><table id="tb"></table></div>
+<div class="lg"><span><i style="background:#ff9a3c"></i>conformal risk disc</span><span><i style="background:#e53e3e"></i>occluded-gap corridor</span><span><i style="background:#2ecc71"></i>planned path</span><span><i style="background:#7fd1ff"></i>perception ray</span></div></div></div>
+<div class="grid"><div class="card"><h2>Realistic scenario suite (collision %, parking time s)</h2><div class="wrap"><table id="su"></table></div><p style="color:var(--mu);font-size:12.5px;margin:8px 0 0">Calibration and training use clear-weather data only, so rain/night, rush hour with child runners, tight and far slots are real distribution shifts.</p></div><div class="card"><h2>Signalling policy</h2><p style="font-size:13px;margin:0">Turn indicators latch from a 12 m path look-ahead (also across reverse cusps) and self-cancel; hazard lights engage on emergency braking, waiting for a pedestrian, or shield creep; reverse and brake lamps follow motion. Amber blinks at 1.5 Hz.</p></div></div>
+<div class="grid"><div class="card"><h2>Safety vs efficiency (erratic pedestrians)</h2><canvas id="pa"></canvas><div class="lg"><span><i style="background:#7570b3"></i>static CP, alpha sweep</span><span><i style="background:#1b9e77"></i>ACI-CP, alpha sweep</span><span><i style="background:#0b5fa5"></i>benchmark methods</span></div></div>
+<div class="card"><h2>System architecture</h2><div class="flow"><div>Lot + occlusion</div>&rarr;<div>Hybrid A* planner</div>&rarr;<div>Path tracker</div>&rarr;<div>Sensors + Kalman</div>&rarr;<div class="hl">Feature selection + GBM</div>&rarr;<div class="hl">Adaptive conformal risk discs</div>&rarr;<div class="hl">Occlusion shield + AEB</div>&rarr;<div>Vehicle</div></div>
+<p style="color:var(--mu);font-size:12.5px;margin:10px 0 0">Conformal prediction gives a calibrated pedestrian-risk region per horizon; ACI keeps coverage under distribution shift; the shield assumes a hidden pedestrian may emerge from every occluded gap and caps speed so the car can always stop.</p></div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const D=__DATA__,T=THREE,cv=document.getElementById("gl"),$=id=>document.getElementById(id);
+const rd=new T.WebGLRenderer({canvas:cv,antialias:true});rd.setScissorTest(true);rd.setPixelRatio(Math.min(devicePixelRatio,2));rd.shadowMap.enabled=true;rd.shadowMap.type=T.PCFSoftShadowMap;
+const P=(x,y,z=0)=>new T.Vector3(x,z,-y),M=(c,o={})=>new T.MeshStandardMaterial(Object.assign({color:c,roughness:.6,metalness:.1},o));
+const bx=(w,h,l,m,x=0,y=0,z=0)=>{const b=new T.Mesh(new T.BoxGeometry(w,h,l),m);b.position.set(x,y,z);b.castShadow=true;return b};
+function carMesh(col,steer){const g=new T.Group(),L=4.5,W=1.85,c=D.cen,body=M(col,{metalness:.5,roughness:.35}),glass=M(0x0f1a2a,{metalness:.8,roughness:.1}),tire=M(0x15171c);
+ g.add(bx(L,.55,W,body,c,.58));
+ const cg=new T.BoxGeometry(2.5,.55,W-.25);cg.attributes.position.array.forEach((v,i,a)=>{if(i%3===1&&v>0){a[i-1]*=.7;a[i+1]*=.82}});cg.attributes.position.needsUpdate=true;
+ const cab=new T.Mesh(cg,glass);cab.position.set(c-.3,1.12,0);cab.castShadow=true;g.add(cab);
+ const hl=M(0xfff4c2,{emissive:0xfff4c2,emissiveIntensity:.8}),tl=M(0x661111,{emissive:0xff2020,emissiveIntensity:.2});
+ [-1,1].forEach(s=>{g.add(bx(.08,.14,.4,hl,c+L/2,.62,s*.65));const t=bx(.08,.14,.45,tl,c-L/2,.62,s*.62);g.add(t);(g.tails=g.tails||[]).push(t)});
+ const am=()=>M(0x5a3a00,{emissive:0xffa000,emissiveIntensity:0}),rv=M(0x666666,{emissive:0xffffff,emissiveIntensity:0});g.ind={l:[],r:[]};g.rv=[];
+ [[1,-1],[1,1]].forEach(([e,s])=>{[c+L/2-.05,c-L/2+.05].forEach((xx,k)=>{const m=am(),b=bx(.1,.12,.22,m,xx,.7,s*.82);g.add(b);g.ind[s<0?'l':'r'].push(m)})});
+ [-.4,.4].forEach(z=>{const m=rv.clone();g.add(bx(.06,.1,.22,m,c-L/2-.02,.5,z));g.rv.push(m)});
+ g.fw=[];[[0,-1],[0,1],[D.wb,-1],[D.wb,1]].forEach(([ax,s],i)=>{const p=new T.Group();p.position.set(ax,.33,s*.8);const w=new T.Mesh(new T.CylinderGeometry(.33,.33,.24,18),tire);w.rotation.x=Math.PI/2;w.castShadow=true;
+  const rim=new T.Mesh(new T.CylinderGeometry(.18,.18,.26,10),M(0xb8bfcc,{metalness:.9}));rim.rotation.x=Math.PI/2;p.add(w,rim);g.add(p);if(i>1)g.fw.push(p)});return g}
+function pedMesh(){const g=new T.Group(),sk=M(0xffd2a8),sh=M(0xff4fa3),pn=M(0x2b3a67);
+ const torso=bx(.42,.6,.24,sh,0,1.15,0),head=new T.Mesh(new T.SphereGeometry(.15,14,14),sk);head.position.y=1.6;head.castShadow=true;g.add(torso,head);
+ g.legs=[-1,1].map(s=>{const p=new T.Group();p.position.set(0,.85,s*.11);p.add(bx(.16,.85,.16,pn,0,-.42,0));g.add(p);return p});
+ g.arms=[-1,1].map(s=>{const p=new T.Group();p.position.set(0,1.4,s*.27);p.add(bx(.12,.55,.12,sh,0,-.27,0));g.add(p);return p});g.ph=0;g.pp=null;return g}
+const pal=[0x8a94a6,0x5d7aa8,0xa86a6a,0x7aa88a,0xb8a45d,0x6b6f80];
+function asphalt(){const c=document.createElement("canvas");c.width=c.height=256;const x=c.getContext("2d");x.fillStyle="#2a303d";x.fillRect(0,0,256,256);
+ for(let i=0;i<2500;i++){x.fillStyle="rgba("+(i%2?255:0)+","+(i%2?255:0)+","+(i%2?255:0)+",.05)";x.fillRect(Math.random()*256,Math.random()*256,2,2)}
+ const t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(16,10);return t}
+function build(){const s=new T.Scene();s.background=new T.Color(0x0e1624);s.fog=new T.Fog(0x0e1624,55,120);
+ s.add(new T.HemisphereLight(0xcfe0ff,0x223048,.7));const dl=new T.DirectionalLight(0xfff2dd,.9);dl.position.set(8,32,10);dl.castShadow=true;dl.shadow.mapSize.set(2048,2048);
+ Object.assign(dl.shadow.camera,{left:-24,right:24,top:20,bottom:-20,near:1,far:80});dl.target.position.set(16,0,-3);s.add(dl,dl.target);
+ const g=new T.Mesh(new T.PlaneGeometry(70,46),new T.MeshStandardMaterial({map:asphalt(),roughness:.95}));g.rotation.x=-Math.PI/2;g.position.set(16,-.02,-3);g.receiveShadow=true;s.add(g);
+ const wm=new T.MeshBasicMaterial({color:0xe8e8d0});const L=D.lot;
+ for(let i=0;i<=L.n;i++){const x=L.x0-L.pitch/2+i*L.pitch;[[6,11],[-5,0]].forEach(([a,b])=>{const l=new T.Mesh(new T.PlaneGeometry(.1,b-a),wm);l.rotation.x=-Math.PI/2;l.position.copy(P(x,(a+b)/2,.01));s.add(l)})}
+ for(let x=1;x<31;x+=2.2){const l=new T.Mesh(new T.PlaneGeometry(1.1,.12),wm);l.rotation.x=-Math.PI/2;l.position.copy(P(x,3,.01));s.add(l)}
+ [[16,11.4,34,.5],[-.2,3,.5,16],[32,3,.5,16]].forEach(([x,y,w,h],i)=>s.add(bx(i?w:w,.7,i?h:h,M(0x4a5266),x,.35,-y)));
+ [4,12,20,28].forEach(x=>{const p=bx(.15,5,.15,M(0x555d70),x,2.5,-5.8);const l=new T.Mesh(new T.SphereGeometry(.28,12,12),new T.MeshBasicMaterial({color:0xfff2c0}));l.position.set(x,5.1,-5.8);s.add(p,l)});
+ D.cars.forEach((r,i)=>{const c=carMesh(pal[(i*5)%6]),top=r[2]>0,a=top?-Math.PI/2:Math.PI/2,gg=new T.Group();c.rotation.y=a;
+  c.position.set(-D.cen*Math.cos(a),0,D.cen*Math.sin(a));gg.add(c);gg.position.copy(P((r[0]+r[1])/2,(r[2]+r[3])/2));s.add(gg)});
+ {const r=D.obst;s.add(bx(r[1]-r[0],1,r[3]-r[2],M(0xe8751a),(r[0]+r[1])/2,.5,-(r[2]+r[3])/2))}
+ const gl=D.goal,sl=new T.Mesh(new T.PlaneGeometry(1.9,4.6),new T.MeshBasicMaterial({color:0x2ecc71,transparent:true,opacity:.3}));sl.rotation.x=-Math.PI/2;sl.position.copy(P(gl[0],gl[1]-1.35,.03));s.add(sl);
+ const pth=new T.Line(new T.BufferGeometry().setFromPoints(D.path.map(p=>P(p[0],p[1],.06))),new T.LineBasicMaterial({color:0x2ecc71}));s.add(pth);
+ const ego=carMesh(0x2f7de0);s.add(ego);const trail=new T.Line(new T.BufferGeometry(),new T.LineBasicMaterial({color:0x5aa9ff}));s.add(trail);
+ const ring=new T.Mesh(new T.RingGeometry(13.9,14,64),new T.MeshBasicMaterial({color:0x7fd1ff,transparent:true,opacity:.18,side:T.DoubleSide}));ring.rotation.x=-Math.PI/2;s.add(ring);
+ const peds=Array.from({length:5},()=>{const p=pedMesh();p.visible=false;s.add(p);return p});
+ const discs=Array.from({length:5},()=>{const d=new T.Mesh(new T.CircleGeometry(1,40),new T.MeshBasicMaterial({color:0xff9a3c,transparent:true,opacity:.3,depthWrite:false}));d.rotation.x=-Math.PI/2;d.visible=false;s.add(d);return d});
+ const rays=Array.from({length:5},()=>{const l=new T.Line(new T.BufferGeometry(),new T.LineBasicMaterial({color:0x7fd1ff}));l.visible=false;s.add(l);return l});
+ const cors=D.gaps.map(q=>{const m=new T.Mesh(new T.PlaneGeometry(.7,3.5),new T.MeshBasicMaterial({color:0xe53e3e,transparent:true,opacity:.28,depthWrite:false}));m.rotation.x=-Math.PI/2;m.position.copy(P(q[0],q[1]>0?4.25:1.75,.04));m.visible=false;s.add(m);return m});
+ return{s,pth,ego,trail,ring,peds,discs,rays,cors,run:null}}
+const LY={disc:1,ray:1,cor:1,path:1,ring:1,trail:1},sc=[build(),build()],cam=new T.PerspectiveCamera(45,1,.1,300);
+let V={th:-1.0,ph:1.0,r:44,tg:new T.Vector3(16,0,-3)},mode="orbit",t=0,play=true,drag=null,cur=D.scen[0],Tm=1;
+const FK=(o,tt)=>Math.min(Math.floor(tt/D.dt),o.run.f.length-1);
+function setCam(o){const k=FK(o,t),F=o.run.f[k];
+ if(mode==="chase"||mode==="driver"){const f=F[2]+(mode==="driver"&&F[9]?Math.PI:0),fb=F[2];const ex=F[0]+D.cen*Math.cos(F[2]),ey=F[1]+D.cen*Math.sin(F[2]);
+  if(mode==="chase"){cam.position.copy(P(ex-9*Math.cos(fb),ey-9*Math.sin(fb),4.2));cam.lookAt(P(ex+4*Math.cos(fb),ey+4*Math.sin(fb),.6))}
+  else{cam.position.copy(P(F[0]+.9*Math.cos(F[2]),F[1]+.9*Math.sin(F[2]),1.3));cam.lookAt(P(F[0]+12*Math.cos(f),F[1]+12*Math.sin(f),.9))}return}
+ const r=mode==="top"?46:V.r,ph=mode==="top"?.02:V.ph,tg=V.tg;cam.up.set(0,1,0);cam.position.set(tg.x+r*Math.sin(ph)*Math.sin(V.th),tg.y+r*Math.cos(ph),tg.z+r*Math.sin(ph)*Math.cos(V.th));cam.lookAt(tg)}
+const tags=[$("t0"),$("t1")];
+function upd(o,i){const f=o.run.f,k=FK(o,t),F=f[k],end=k===f.length-1,m=o.run.m,Fp=f[Math.max(k-1,0)];
+ o.ego.position.copy(P(F[0],F[1]));o.ego.rotation.y=F[2];o.ego.fw.forEach(w=>w.rotation.y=F[8]);
+ const brk=m!=="none"&&F[3]<F[4]+.15&&F[3]<2.4||Fp[4]-F[4]>.05;o.ego.tails.forEach(l=>l.material.emissiveIntensity=brk?1.6:.2);
+ const mk=F[10]||0,bl=Math.floor(performance.now()/333)%2===0,hz=!!(mk&4),L=(mk&1)||hz,Rr=(mk&2)||hz;
+ o.ego.ind.l.forEach(x=>x.emissiveIntensity=L&&bl?2:0);o.ego.ind.r.forEach(x=>x.emissiveIntensity=Rr&&bl?2:0);o.ego.rv.forEach(x=>x.emissiveIntensity=(mk&16)?1.4:0);
+ if(mk&8)o.ego.tails.forEach(l=>l.material.emissiveIntensity=1.6);
+ o.ego.children[0].material.color.set(end&&o.run.collision?0xe53e3e:0x2f7de0);
+ o.pth.visible=!!LY.path;o.trail.visible=!!LY.trail;o.ring.visible=!!LY.ring;
+ const ex=F[0]+D.cen*Math.cos(F[2]),ey=F[1]+D.cen*Math.sin(F[2]);o.ring.position.copy(P(ex,ey,.05));
+ o.trail.geometry.setFromPoints(f.slice(0,k+1).map(q=>P(q[0],q[1],.08)));
+ o.peds.forEach((p,j)=>{const q=F[5].find(a=>a[0]===j);p.visible=!!q;if(!q)return;const np=P(q[1],q[2]);if(p.pp){const d=np.clone().sub(p.pp);if(d.length()>.01){p.rotation.y=Math.atan2(-d.z,d.x);p.ph+=d.length()*5}}
+  p.pp=np.clone();p.position.copy(np);const s=Math.sin(p.ph)*.6;p.legs[0].rotation.z=s;p.legs[1].rotation.z=-s;p.arms[0].rotation.z=-s;p.arms[1].rotation.z=s});
+ o.discs.forEach((d,j)=>{const q=F[6][j];d.visible=!!q&&!!LY.disc;if(q){d.position.copy(P(q[0],q[1],.05));d.scale.set(q[2],q[2],1)}});
+ o.rays.forEach((l,j)=>{const q=F[6][j];l.visible=!!q&&!!LY.ray;if(q)l.geometry.setFromPoints([P(ex,ey,1.4),P(q[0],q[1],1)])});
+ o.cors.forEach((c,j)=>c.visible=m==="aci_occ"&&!!LY.cor&&F[7].includes(j));
+ const slow=m!=="none"&&F[3]<1.0,st=end&&o.run.collision?"COLLISION":end&&o.run.success?"PARKED":(brk?"BRAKING / SHIELD":(slow?"SLOW (SHIELD)":"DRIVING")),
+  col=st==="COLLISION"?"#ff6b6b":st==="PARKED"?"#5be3a8":brk||slow?"#ffd24a":"#cfe0ff";
+ tags[i].innerHTML="<b>"+D.labels[m]+"</b><br>t = "+(k*D.dt).toFixed(1)+" s &nbsp; steer "+(F[8]*57.3).toFixed(0)+"&deg;"+(F[9]?" &nbsp; REV":"")+"<br><span style=color:#ffb020>"+((mk&4)?"&#9888; HAZARD ":(mk&1?"&#9664; ":"")+(mk&2?"&#9654; ":""))+"</span>"+(mk&8?" <span style=color:#ff6b6b>BRK</span>":"")+(mk&16?" REV-LAMP":"")+"<div class=g><i style='width:"+Math.min(F[4]/2.5,1)*100+"%'></i></div>v "+F[4].toFixed(1)+" m/s<br><span class=st style='color:"+col+"'>"+st+"</span>"}
+function layout(){const w=cv.clientWidth,h=cv.clientHeight;rd.setSize(w,h,false);const side=w>=700;return[0,1].map(i=>side?{x:i*w/2,y:0,w:w/2,h}:{x:0,y:(1-i)*h/2,w,h:h/2})}
+function frame(now){const dt=Math.min((now-(frame.l||now))/1000,.1);frame.l=now;if(play){t+=dt*parseFloat($("sp").value);if(tour&&t>Tm+1.2)step(1);else if(t>Tm+1.5)t=0}$("sl").value=Math.min(t/Tm,1)*1000;
+ const L=layout(),w=cv.clientWidth,h=cv.clientHeight;rd.setScissor(0,0,w,h);rd.setViewport(0,0,w,h);rd.clear();
+ sc.forEach((o,i)=>{upd(o,i);const r=L[i];cam.aspect=r.w/r.h;cam.fov=mode==="driver"?70:45;cam.updateProjectionMatrix();setCam(o);rd.setViewport(r.x,r.y,r.w,r.h);rd.setScissor(r.x,r.y,r.w,r.h);rd.render(o.s,cam);
+  tags[i].style.left=(r.x+8)+"px";tags[i].style.top=(h-r.y-r.h+8)+"px"});chart();requestAnimationFrame(frame)}
+function sel(i,m){sc[i].run=cur.runs[m];sc[i].run.m=m;sc[i].trail.geometry.setFromPoints([]);Tm=Math.max(sc[0].run?sc[0].run.f.length:1,sc[1].run?sc[1].run.f.length:1)*D.dt;stats()}
+function stats(){const r=[sc[0].run,sc[1].run];if(!r[0]||!r[1])return;$("st").innerHTML="<tr><th></th><th>"+D.labels[r[0].m]+"</th><th>"+D.labels[r[1].m]+"</th></tr>"+
+ [["Outcome",x=>x.collision?"collision":x.success?"parked":"timeout"],["Time (s)",x=>x.time],["Min. clearance (m)",x=>x.clear==null?"-":x.clear],["Brake events",x=>x.brakes]].map(([n,f])=>"<tr><td>"+n+"</td><td>"+f(r[0])+"</td><td>"+f(r[1])+"</td></tr>").join("")}
+$("sc").innerHTML=D.scen.map((s,i)=>"<option value="+i+">"+s.name.replace("_"," ")+" (seed "+s.seed+")</option>").join("");
+[$("m0"),$("m1")].forEach(e=>e.innerHTML=D.methods.map(m=>"<option value="+m+">"+D.labels[m]+"</option>").join(""));$("m0").value="none";$("m1").value="aci_occ";
+const go=()=>{cur=D.scen[$("sc").value];sel(0,$("m0").value);sel(1,$("m1").value);t=0};$("sc").onchange=go;$("m0").onchange=()=>{sel(0,$("m0").value);t=0};$("m1").onchange=()=>{sel(1,$("m1").value);t=0};go();
+$("pl").onclick=()=>{play=!play;$("pl").textContent=play?"Pause":"Play"};$("sl").oninput=()=>{t=$("sl").value/1000*Tm};
+document.querySelectorAll("[data-cam]").forEach(b=>b.onclick=()=>{mode=b.dataset.cam;document.querySelectorAll("[data-cam]").forEach(x=>x.classList.toggle("on",x===b))});
+cv.onpointerdown=e=>{drag=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId);cv.style.cursor="grabbing"};cv.onpointerup=()=>{drag=null;cv.style.cursor="grab"};
+cv.onpointermove=e=>{if(!drag||mode!=="orbit")return;V.th-=(e.clientX-drag[0])*.006;V.ph=Math.min(1.5,Math.max(.15,V.ph-(e.clientY-drag[1])*.006));drag=[e.clientX,e.clientY]};
+cv.onwheel=e=>{e.preventDefault();V.r=Math.min(90,Math.max(8,V.r*(1+Math.sign(e.deltaY)*.08)))};
+const ch=$("ch"),cx=ch.getContext("2d");
+function chart(){const W=ch.width=ch.clientWidth*devicePixelRatio,H=ch.height=160*devicePixelRatio,s=getComputedStyle(document.body),dp=devicePixelRatio;cx.clearRect(0,0,W,H);
+ const X=q=>q/Tm*(W-30)+24,Y=v=>H-16-v/2.8*(H-26);cx.strokeStyle=s.getPropertyValue("--bd");cx.fillStyle=s.getPropertyValue("--mu");cx.font=10*dp+"px sans-serif";
+ for(let v=0;v<=2.5;v+=.5){cx.beginPath();cx.moveTo(24,Y(v));cx.lineTo(W-6,Y(v));cx.stroke();cx.fillText(v.toFixed(1),0,Y(v)+3)}
+ const ln=(f,c,j,d)=>{cx.beginPath();cx.strokeStyle=c;cx.setLineDash(d?[4,3]:[]);cx.lineWidth=1.6*dp;f.forEach((q,i)=>{const xx=X(i*D.dt),yy=Y(Math.min(q[j],2.8));i?cx.lineTo(xx,yy):cx.moveTo(xx,yy)});cx.stroke();cx.setLineDash([])};
+ const r0=sc[0].run,r1=sc[1].run;ln(r0.f,"#9aa5b8",4);ln(r1.f,"#0b5fa5",4);ln(r1.f,"#e6ab02",3,1);
+ [r0,r1].forEach(r=>{r.f.forEach((q,i)=>{const p=r.f[Math.max(i-1,0)];if(r.m!=="none"&&q[3]<q[4]+.15&&q[3]<2.4&&!(p[3]<p[4]+.15&&p[3]<2.4)){cx.fillStyle="#e6ab02";cx.fillRect(X(i*D.dt)-1,H-14,2*dp,8*dp)}});
+  const xe=X((r.f.length-1)*D.dt);cx.fillStyle=r.collision?"#e53e3e":r.success?"#2ecc71":"#999";cx.beginPath();cx.arc(xe,H-18*dp*.5,4*dp,0,7);cx.fill()});
+ cx.strokeStyle="#e53e3e";cx.beginPath();cx.moveTo(X(t),6);cx.lineTo(X(t),H-14);cx.stroke()}
+$("tb").innerHTML="<tr><th>Method</th><th>Coll. %</th><th>Time s</th><th>Cov.</th></tr>"+D.rows.map((r,i)=>"<tr"+(i==5?" style='color:var(--ac);font-weight:600'":"")+"><td>"+r[0]+"</td><td>"+r[1]+"</td><td>"+(r[2]?r[2].toFixed(1):"-")+"</td><td>"+(r[3]?r[3].toFixed(2):"-")+"</td></tr>").join("");
+
+let tour=false,si=0;const STEPS=[
+ [0,"none","aci_occ","orbit","1. The problem: with no ADAS (left) the car keeps its plan and hits a pedestrian stepping out from between parked cars."],
+ [0,"none","aci_occ","chase","2. Our system (right) tracks every pedestrian and draws an orange conformal risk disc: a region that contains the pedestrian's future position with a calibrated probability."],
+ [1,"aeb","cp","orbit","3. A deterministic emergency-brake (left) reacts too late; conformal margins (right) start slowing the car earlier, tuned by one parameter, alpha."],
+ [1,"cp","aci_occ","driver","4. Hidden pedestrians: red strips are occluded gaps. The shield assumes someone may step out and keeps the car able to stop. The rear camera engages when reversing."],
+ [2,"fixed","aci_occ","top","5. Trade-off: a large fixed margin is safe but crude; calibrated methods give a controllable safety/time balance (see the chart below)."],
+ [2,"aci","aci_occ","orbit","6. Results: see the cards and chart below. Adaptive conformal keeps about 90 to 95 percent coverage even with erratic pedestrians."]];
+function step(d){si=(si+d+STEPS.length)%STEPS.length;const s=STEPS[si];$("sc").value=s[0];$("m0").value=s[1];$("m1").value=s[2];go();mode=s[3];
+ document.querySelectorAll("[data-cam]").forEach(x=>x.classList.toggle("on",x.dataset.cam===mode));$("cap").style.display="block";$("cap").textContent=s[4];play=true;$("pl").textContent="Pause"}
+function setTour(on){tour=on;$("tour").textContent=on?"\u25A0 Stop":"\u25B6 Present";if(on)step(0);else $("cap").style.display="none"}
+$("tour").onclick=()=>setTour(!tour);$("pv").onclick=()=>step(-1);$("nx").onclick=()=>step(1);
+$("fs").onclick=()=>{if(!document.fullscreenElement){document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();document.body.classList.add("full")}else{document.exitFullscreen();document.body.classList.remove("full")}};
+document.addEventListener("fullscreenchange",()=>{if(!document.fullscreenElement)document.body.classList.remove("full")});
+document.querySelectorAll("[data-ly]").forEach(c=>c.onchange=()=>LY[c.dataset.ly]=c.checked?1:0);
+addEventListener("keydown",e=>{const k=e.key;if(e.target.isContentEditable)return;if(k==="ArrowRight")step(1);else if(k==="ArrowLeft")step(-1);else if(k===" "){e.preventDefault();$("pl").click()}
+ else if(k==="p"||k==="P")$("tour").click();else if(k==="f"||k==="F")$("fs").click();else if("1234".includes(k)&&k)document.querySelectorAll("[data-cam]")[+k-1].click()});
+["w1","w2","w3"].forEach(i=>{try{const v=localStorage.getItem("cp_"+i);if(v)$(i).textContent=v}catch(e){}$(i).oninput=()=>{try{localStorage.setItem("cp_"+i,$(i).textContent)}catch(e){}}});
+const R=D.rows,no=R[0],ou=R[5],ml=D.ml;
+$("kp").innerHTML=[[no[1]+"% &rarr; "+ou[1]+"%","Pedestrian collision rate (no ADAS &rarr; ConfPark)"],[(ou[3]||0).toFixed(2),"Conformal coverage (target 0.95)"],[(ou[2]||0).toFixed(0)+" s","Parking time with the full shield (nominal "+(no[2]||0).toFixed(0)+" s)"],[ml?ml.sel.length+" / "+ml.n:"-","Features kept by shadow-feature stability selection"]].map(k=>"<div class=kpi><b>"+k[0]+"</b><small>"+k[1]+"</small></div>").join("");
+const pa=$("pa"),px=pa.getContext("2d");
+const FAM=[["fixed","#e6ab02","m="],["cp","#7570b3","a="],["aci","#1b9e77","a="],["aci_occ","#0b5fa5","a="]].filter(f=>D.pareto[f[0]]);
+function pareto(){const W=pa.width=pa.clientWidth*devicePixelRatio,H=pa.height=210*devicePixelRatio,dp=devicePixelRatio,s=getComputedStyle(document.body);px.clearRect(0,0,W,H);
+ const pts=[...R.filter(r=>r[2]).map(r=>[r[2],r[1]]),...FAM.flatMap(([k])=>(D.pareto[k]||[]).filter(p=>p[2]).map(p=>[p[2],p[1]]))],
+ x0=Math.min(...pts.map(p=>p[0]))-2,x1=Math.max(...pts.map(p=>p[0]))+2,y1=Math.max(...pts.map(p=>p[1]))+3,X=v=>38*dp+(v-x0)/(x1-x0)*(W-52*dp),Y=v=>H-26*dp-v/y1*(H-40*dp);
+ px.font=10*dp+"px sans-serif";px.fillStyle=s.getPropertyValue("--mu");px.strokeStyle=s.getPropertyValue("--bd");
+ for(let v=0;v<=y1;v+=5){px.beginPath();px.moveTo(38*dp,Y(v));px.lineTo(W-8*dp,Y(v));px.stroke();px.fillText(v+"%",4*dp,Y(v)+3)}px.fillText("mean parking time (s)  >",W/2-50*dp,H-6*dp);
+ FAM.forEach(([k,c,lb])=>{const a=D.pareto[k].filter(p=>p[2]);px.strokeStyle=c;px.fillStyle=c;px.lineWidth=2*dp;px.beginPath();a.forEach((p,i)=>i?px.lineTo(X(p[2]),Y(p[1])):px.moveTo(X(p[2]),Y(p[1])));px.stroke();a.forEach(p=>{px.beginPath();px.arc(X(p[2]),Y(p[1]),3*dp,0,7);px.fill();px.fillText(lb+p[0],X(p[2])+4*dp,Y(p[1])-4*dp)})});
+ R.forEach(r=>{if(!r[2])return;px.fillStyle="#0b5fa5";px.beginPath();px.arc(X(r[2]),Y(r[1]),5*dp,0,7);px.fill();px.fillStyle=s.getPropertyValue("--tx");px.fillText(r[0].replace(" (ours)",""),X(r[2])+7*dp,Y(r[1])+3*dp)})}
+if(D.suite){const ms=["none","cp","aci_occ"],nm={none:"No ADAS",cp:"Static CP",aci_occ:"ConfPark"};$("su").innerHTML="<tr><th>Scenario</th>"+ms.map(m=>"<th>"+nm[m]+"</th>").join("")+"</tr>"+Object.entries(D.suite).map(([n,d])=>"<tr><td>"+n.replace("_"," ")+"</td>"+ms.map(m=>"<td>"+(d[m]?d[m][0]+"% , "+(d[m][1]?d[m][1].toFixed(0):"-")+" s":"-")+"</td>").join("")+"</tr>").join("")}
+pareto();addEventListener("resize",pareto);
+requestAnimationFrame(frame);
+</script></body></html>
